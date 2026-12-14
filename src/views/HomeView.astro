@@ -8,7 +8,7 @@ import Contact from '../components/Contact.astro';
 import portrait from '../assets/photos/rafael.jpg';
 import phdFigure from '../assets/projects/phd-regional-theta-alpha.png';
 import { featuredProjects } from '../data/projects';
-import { highlights, publications, pubVenuesNote, skills, talks, talkKinds, person } from '../data/site';
+import { highlights, publications, pubVenuesNote, skills, talks, talkKinds, person, instagramPosts } from '../data/site';
 import { type Lang, ui, t, localePath } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -161,6 +161,33 @@ const [lead, ...rest] = featuredProjects;
     </div>
   </section>
 
+  <!-- Instagram -->
+  <section id="instagram" class="section section--tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Instagram · @{person.instagramUser}</p>
+        <h2>{t(ui.instagram.title, lang)}</h2>
+        <p>{t(ui.instagram.lead, lang)}</p>
+      </div>
+      <ul class="ig">
+        {instagramPosts.map((code) => (
+          <li class="reveal">
+            <iframe
+              src={`https://www.instagram.com/p/${code}/embed/`}
+              title={`Instagram post ${code}`}
+              loading="lazy"
+              scrolling="no"
+              allowtransparency="true"
+            ></iframe>
+          </li>
+        ))}
+      </ul>
+      <p class="ig__more reveal">
+        <a class="btn btn--ghost" href={person.instagram} target="_blank" rel="me noopener">{t(ui.instagram.follow, lang)} ↗</a>
+      </p>
+    </div>
+  </section>
+
   <!-- Skills -->
   <section class="section skills-section">
     <div class="container">
@@ -283,4 +310,10 @@ const [lead, ...rest] = featuredProjects;
     .loop { grid-template-columns: 1fr; }
     .facts { grid-template-columns: 1fr; }
   }
+  .ig { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .ig li { border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .ig iframe { display: block; width: 100%; height: 560px; border: 0; }
+  .ig__more { margin-top: 2rem; text-align: center; }
+  @media (max-width: 950px) { .ig { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .ig { grid-template-columns: 1fr; } }
 </style>

@@ -21,6 +21,7 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/rafaelhernandez94/',
   orcid: 'https://orcid.org/0009-0006-6398-0722',
   instagram: 'https://www.instagram.com/rafa.hzrs/',
+  instagramUser: 'rafa.hzrs',
 };
 
 export const stats: { n: string; l: L }[] = [
@@ -211,4 +212,14 @@ export const skills: { group: L; items: string[] }[] = [
   { group: { en: 'AI & data', es: 'IA y datos' }, items: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'LLM APIs', 'Statistics'] },
   { group: { en: 'Software', es: 'Software' }, items: ['TypeScript', 'React / Next.js', 'Node.js', 'MongoDB', 'Docker', 'GitHub Actions'] },
   { group: { en: 'Embedded', es: 'Embebidos' }, items: ['ESP32', 'Arduino', 'Raspberry Pi', 'STM32', 'MQTT', 'KiCad'] },
+];
+
+/** Latest Instagram posts shown on the home page (shortcodes from instagram.com/p/<code>/) — newest first. */
+export const instagramPosts: string[] = [
+  'DgWglF_mE5M',
+  'DgGmq1iknre',
+  'DdeIbE5k2MJ',
+  'DbHzDkuDli_',
+  'DbCf3nvjpVC',
+  'DaAb2m8mKXY',
 ];

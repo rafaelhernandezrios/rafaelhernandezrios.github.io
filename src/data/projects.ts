@@ -533,7 +533,7 @@ export const projects: Project[] = [
       en: 'Robots for industry and art in Japan: service and logistics robots, a surgical master console and robotic installations for exhibitions.',
       es: 'Robots para la industria y el arte en Japón: robots de servicio y logística, una consola maestra quirúrgica e instalaciones robóticas para exhibiciones.',
     },
-    year: '2023',
+    year: '2020 – 2023',
     categories: ['robotics', 'hardware'],
     motif: 'teleop',
     accent: '#4c8dff',
