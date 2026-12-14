@@ -25,6 +25,7 @@ export const ui = {
     projects: { en: 'Projects', es: 'Proyectos' },
     highlights: { en: 'Highlights', es: 'Logros' },
     talks: { en: 'Talks', es: 'Charlas' },
+    press: { en: 'Press', es: 'Prensa' },
     publications: { en: 'Publications', es: 'Publicaciones' },
     contact: { en: 'Contact', es: 'Contacto' },
   },
