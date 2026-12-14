@@ -20,6 +20,7 @@ export const person = {
   githubUser: 'rafaelhernandezrios',
   linkedin: 'https://www.linkedin.com/in/rafaelhernandez94/',
   orcid: 'https://orcid.org/0009-0006-6398-0722',
+  instagram: 'https://www.instagram.com/rafa.hzrs/',
 };
 
 export const stats: { n: string; l: L }[] = [

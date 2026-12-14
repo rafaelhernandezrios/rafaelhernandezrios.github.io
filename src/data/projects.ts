@@ -15,6 +15,19 @@ import phobiaView from '../assets/projects/phobia-arachnophobia-360.jpg';
 import interviewDashboard from '../assets/projects/interview-dashboard.jpg';
 import interviewLetter from '../assets/projects/interview-letter.jpg';
 import vrEegStudio from '../assets/projects/vr-eeg-studio.jpg';
+import exedyRobots from '../assets/projects/exedy-service-robots.jpg';
+import warehouseRobot from '../assets/projects/warehouse-mobile-robot.jpg';
+import surgeryConsole from '../assets/projects/surgery-master-console.jpg';
+import hikojuExhibition from '../assets/projects/hikoju-makie-exhibition.jpg';
+import hikojuSetup from '../assets/projects/hikoju-makie-setup.jpg';
+import emfutech2020 from '../assets/projects/emfutech-2020.jpg';
+import expoOsakaBooth from '../assets/projects/expo-osaka-vr-booth.jpg';
+import expoOsakaEeg from '../assets/projects/expo-osaka-vr-eeg.jpg';
+import go2WebTeleop from '../assets/projects/go2-web-teleoperation.jpg';
+import armWebTeleop from '../assets/projects/robotic-arm-web-teleoperation.jpg';
+import go2Quadruped from '../assets/projects/go2-quadruped.jpg';
+import jcansatPhoto from '../assets/projects/j-cansat.jpg';
+import mentorshipCollage from '../assets/projects/mentorship-collage.jpg';
 
 /**
  * Curated projects. Each one gets its own case-study page at /projects/<slug>/.
@@ -184,6 +197,10 @@ export const projects: Project[] = [
     accent: '#5fb37d',
     cover: expoOsaka,
     coverAlt: { en: 'A visitor wearing a VR headset at the Expo Osaka 2025 booth while Rafael operates the system', es: 'Un visitante con visor VR en el stand de la Expo Osaka 2025 mientras Rafael opera el sistema' },
+    gallery: [
+      { src: expoOsakaBooth, alt: { en: 'Visitors at the Expo Osaka 2025 booth trying the system', es: 'Visitantes en el stand de la Expo Osaka 2025 probando el sistema' }, caption: { en: 'The booth at Expo Osaka 2025.', es: 'El stand en la Expo Osaka 2025.' } },
+      { src: expoOsakaEeg, alt: { en: 'Visitor seated with an EEG headset while a live brain heatmap is shown on screen', es: 'Visitante sentado con diadema EEG mientras se muestra un mapa de calor cerebral en vivo' }, caption: { en: 'A session in progress: EEG headset and live brain heatmap.', es: 'Una sesión en curso: diadema EEG y mapa de calor cerebral en vivo.' } },
+    ],
     role: { en: 'GUI design · relaxation-detection algorithm · exhibition engineering', es: 'Diseño de GUI · algoritmo de detección de relajación · ingeniería de exhibición' },
     problem: {
       en: 'Make EEG understandable for the general public in a few minutes, at a busy international exhibition, with zero setup failures.',
@@ -307,6 +324,12 @@ export const projects: Project[] = [
     featured: true,
     motif: 'teleop',
     accent: '#4c8dff',
+    cover: go2WebTeleop,
+    coverAlt: { en: 'Web control panel with front and back cameras, sensor status and keyboard controls for a Unitree Go2', es: 'Panel web de control con cámaras frontal y trasera, estado de sensores y controles de teclado para un Unitree Go2' },
+    gallery: [
+      { src: armWebTeleop, alt: { en: 'Browser interface with two camera views controlling a desktop robotic arm in a pick-and-place setup', es: 'Interfaz en el navegador con dos cámaras controlando un brazo robótico de escritorio en una tarea de pick-and-place' }, caption: { en: 'The same platform driving a desktop robotic arm.', es: 'La misma plataforma controlando un brazo robótico de escritorio.' } },
+      { src: go2Quadruped, alt: { en: 'Unitree Go2 quadruped robot in the lab', es: 'Robot cuadrúpedo Unitree Go2 en el laboratorio' }, caption: { en: 'Unitree Go2 used in the remote sessions.', es: 'Unitree Go2 usado en las sesiones remotas.' } },
+    ],
     role: { en: 'Architect · full-stack developer', es: 'Arquitecto · desarrollador full-stack' },
     problem: {
       en: 'International students in remote programs needed hands-on time with real robots located in Osaka.',
@@ -424,6 +447,9 @@ export const projects: Project[] = [
     accent: '#f0a03c',
     cover: clasesRobotica,
     coverAlt: { en: 'Interactive web lesson on forward and inverse kinematics of a 2-DOF planar robot', es: 'Lección web interactiva de cinemática directa e inversa de un robot planar de 2 GDL' },
+    gallery: [
+      { src: mentorshipCollage, alt: { en: 'Collage of student projects: VR, EEG, quadruped and hexapod robots', es: 'Collage de proyectos de estudiantes: VR, EEG, robots cuadrúpedos y hexápodos' }, caption: { en: 'Student projects I mentored and managed at Mirai: VR, EEG/BCI, legged robots and more.', es: 'Proyectos de estudiantes que asesoré y coordiné en Mirai: VR, EEG/BCI, robots con patas y más.' } },
+    ],
     role: { en: 'Instructor · author', es: 'Instructor · autor' },
     problem: {
       en: 'Students learn robotics faster when they can play with the math and build an end-to-end system in a single session.',
@@ -452,6 +478,8 @@ export const projects: Project[] = [
     categories: ['hardware', 'education'],
     motif: 'cansat',
     accent: '#4c8dff',
+    cover: jcansatPhoto,
+    coverAlt: { en: 'Rocket-shaped JCansat housing with telemetry overlay', es: 'Carcasa del JCansat en forma de cohete con telemetría superpuesta' },
     role: { en: 'Hardware lead', es: 'Líder de hardware' },
     problem: {
       en: 'The first JCansat worked in workshops but was hard to manufacture and maintain.',
@@ -467,6 +495,72 @@ export const projects: Project[] = [
     },
     stack: ['KiCad', 'ESP32', 'Sensors', 'ADRs'],
     repos: [{ name: 'Jcansat-v2' }, { name: 'easycansat' }],
+  },
+  {
+    slug: 'fes-knowledge-transfer',
+    title: { en: 'Human-to-Human Knowledge Transfer with FES', es: 'Transferencia de conocimiento humano a humano con FES' },
+    tagline: {
+      en: 'Read a teacher’s muscle activity with sEMG and reproduce it on a learner’s arm with functional electrical stimulation.',
+      es: 'Leer la actividad muscular de un maestro con sEMG y reproducirla en el brazo de un aprendiz con estimulación eléctrica funcional.',
+    },
+    year: '2020',
+    categories: ['neuro', 'ai'],
+    motif: 'emg',
+    accent: '#e8664f',
+    cover: emfutech2020,
+    coverAlt: { en: 'Rafael wearing forearm electrodes while EMG data and a hand model are shown on screen', es: 'Rafael con electrodos en el antebrazo mientras en pantalla se muestran datos de EMG y un modelo de mano' },
+    role: { en: 'Researcher · developer (EmFuTech 2020)', es: 'Investigador · desarrollador (EmFuTech 2020)' },
+    problem: {
+      en: 'Learning a motor skill from someone else usually means watching and imitating; the idea was to transfer the movement itself, muscle to muscle.',
+      es: 'Aprender una habilidad motora de otra persona suele significar observar e imitar; la idea era transferir el movimiento mismo, de músculo a músculo.',
+    },
+    solution: [
+      { en: 'Sender side: Myo armband sEMG → feature extraction → gesture classification → encoding and data transmission.', es: 'Lado emisor: sEMG con brazalete Myo → extracción de características → clasificación de gestos → codificación y transmisión de datos.' },
+      { en: 'Receiver side: decoder and controller that drive an FES instrument on the learner’s forearm.', es: 'Lado receptor: decodificador y controlador que mueven un equipo de FES en el antebrazo del aprendiz.' },
+    ],
+    outcome: {
+      en: 'Published at IEEE SMC 2020 (Toronto).',
+      es: 'Publicado en IEEE SMC 2020 (Toronto).',
+    },
+    stack: ['Python', 'Myo sEMG', 'Machine Learning', 'FES'],
+    repos: [],
+    links: [{ label: { en: 'Paper — IEEE SMC 2020', es: 'Artículo — IEEE SMC 2020' }, url: 'https://doi.org/10.1109/SMC42975.2020.9283319' }],
+  },
+  {
+    slug: 'industrial-robotics',
+    title: { en: 'Industrial & Exhibition Robotics', es: 'Robótica industrial y de exhibición' },
+    tagline: {
+      en: 'Robots for industry and art in Japan: service and logistics robots, a surgical master console and robotic installations for exhibitions.',
+      es: 'Robots para la industria y el arte en Japón: robots de servicio y logística, una consola maestra quirúrgica e instalaciones robóticas para exhibiciones.',
+    },
+    year: '2023',
+    categories: ['robotics', 'hardware'],
+    motif: 'teleop',
+    accent: '#4c8dff',
+    cover: exedyRobots,
+    coverAlt: { en: 'EXEDY service robots at a trade-show booth', es: 'Robots de servicio de EXEDY en el stand de una feria' },
+    gallery: [
+      { src: warehouseRobot, alt: { en: 'Mobile robot towing roll cages in a warehouse', es: 'Robot móvil remolcando jaulas en un almacén' }, caption: { en: 'Mobile robot for warehouse logistics.', es: 'Robot móvil para logística en almacén.' } },
+      { src: surgeryConsole, alt: { en: 'Engineer testing a master console for a surgical robot', es: 'Ingeniero probando una consola maestra para un robot quirúrgico' }, caption: { en: 'Master console for a surgical robot.', es: 'Consola maestra para un robot quirúrgico.' } },
+      { src: hikojuExhibition, alt: { en: 'Red robotic arm next to a lacquer box in an exhibition display', es: 'Brazo robótico rojo junto a una caja de laca en una vitrina de exhibición' }, caption: { en: 'Robotic installation for the exhibition of the Hikoju Makie Collection by Takashi Wakamiya.', es: 'Instalación robótica para la exhibición de la colección Hikoju Makie de Takashi Wakamiya.' } },
+      { src: hikojuSetup, alt: { en: 'Robotic arm, turntable and controllers on the development bench', es: 'Brazo robótico, plataforma giratoria y controladores en la mesa de desarrollo' }, caption: { en: 'The same installation during development.', es: 'La misma instalación durante su desarrollo.' } },
+    ],
+    role: { en: 'Robotics Engineer · Keisuugiken', es: 'Ingeniero en robótica · Keisuugiken' },
+    problem: {
+      en: 'Clients in industry and the arts needed working robotic systems, from prototypes to pieces shown to the public.',
+      es: 'Clientes de la industria y las artes necesitaban sistemas robóticos funcionales, desde prototipos hasta piezas mostradas al público.',
+    },
+    solution: [
+      { en: 'Mobile robots for service and warehouse logistics, including EXEDY service robots.', es: 'Robots móviles para servicio y logística en almacén, incluidos los robots de servicio de EXEDY.' },
+      { en: 'Robotic arms and a master console for a surgical robot.', es: 'Brazos robóticos y una consola maestra para un robot quirúrgico.' },
+      { en: 'Robotic installations for art: the Hikoju Makie Collection by Takashi Wakamiya and “Hic et Nunc” at Kunsthalle Basel.', es: 'Instalaciones robóticas para arte: la colección Hikoju Makie de Takashi Wakamiya y “Hic et Nunc” en la Kunsthalle Basel.' },
+    ],
+    outcome: {
+      en: 'Systems delivered to industrial clients and shown at exhibitions in Japan and Switzerland.',
+      es: 'Sistemas entregados a clientes industriales y mostrados en exhibiciones en Japón y Suiza.',
+    },
+    stack: ['Robotic arms', 'Mobile robots', 'Embedded control', 'Mechatronics'],
+    repos: [],
   },
   {
     slug: 'emg-classification',
