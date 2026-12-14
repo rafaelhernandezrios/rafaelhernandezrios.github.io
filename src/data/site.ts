@@ -189,11 +189,41 @@ export const talks: Talk[] = [
     text: { en: 'Two talks on the same theme adapted to university and high-school audiences, combining my doctoral research with robotics and VR projects from Mirai.', es: 'Dos charlas con el mismo tema adaptadas a público universitario y de bachillerato, combinando mi investigación doctoral con proyectos de robótica y VR de Mirai.' },
   },
   {
+    date: { en: 'Jun 3, 2026', es: '3 jun 2026' },
+    kind: 'talk',
+    title: { en: 'Talk at SUMA university', es: 'Plática en la universidad SUMA' },
+    where: { en: 'SUMA university, Mexico', es: 'Universidad SUMA, México' },
+    text: { en: 'Invited talk on my work in robotics and neurotechnology in Japan.', es: 'Plática invitada sobre mi trabajo en robótica y neurotecnología en Japón.' },
+  },
+  {
     date: { en: '2026', es: '2026' },
     kind: 'training',
     title: { en: 'Educational robotics lab: teacher workshops', es: 'Laboratorio de robótica educativa: talleres docentes' },
     where: { en: 'School lab in Chihuahua, Mexico', es: 'Laboratorio escolar en Chihuahua, México' },
     text: { en: 'Authored the user manuals and a four-workshop teacher-training track (basic and advanced robotics, 3D printing, CanSat) plus a mentoring program for a newly equipped lab.', es: 'Elaboré los manuales de usuario y una ruta de capacitación docente de cuatro talleres (robótica básica y avanzada, impresión 3D, CanSat) más un programa de mentoría para un laboratorio recién equipado.' },
+  },
+  {
+    date: { en: '2026', es: '2026' },
+    kind: 'talk',
+    title: { en: 'III International Mexico–Japan Congress', es: 'III Congreso Internacional México–Japón' },
+    where: { en: 'UEEM, Mexico', es: 'UEEM, México' },
+    text: { en: 'Set up and presented the technology stands and coordinated the Mirai team at one of them.', es: 'Monté y expliqué los stands de tecnología y coordiné al equipo de Mirai en uno de ellos.' },
+  },
+  {
+    date: { en: '2025', es: '2025' },
+    kind: 'talk',
+    title: { en: 'Speaker at CONAINTE 2025', es: 'Ponente en CONAINTE 2025' },
+    where: { en: 'ITSOEH, Hidalgo, Mexico', es: 'ITSOEH, Hidalgo, México' },
+    text: { en: 'Invited speaker at the international engineering congress; my profile appears in the proceedings.', es: 'Ponente invitado en el congreso internacional de ingeniería; mi semblanza aparece en la memoria.' },
+    url: 'https://conainte.itsoeh.edu.mx/conainte/wp-content/uploads/2026/06/MEMORIA_CONAINTE2025.pdf',
+  },
+  {
+    date: { en: '2022', es: '2022' },
+    kind: 'talk',
+    title: { en: 'Space Technology Entrepreneurship', es: 'Space Technology Entrepreneurship' },
+    where: { en: 'Space Generation Advisory Council', es: 'Space Generation Advisory Council' },
+    text: { en: 'Speaker at the SGAC event on entrepreneurship in space technology.', es: 'Ponente en el evento del SGAC sobre emprendimiento en tecnología espacial.' },
+    url: 'https://spacegeneration.org/event/space-technology-entrepreneurship',
   },
   {
     date: { en: 'Recurring', es: 'Recurrente' },
@@ -203,6 +233,26 @@ export const talks: Talk[] = [
     text: { en: 'Forward kinematics, simulation and programming of a servo arm, followed by networked control over TCP/IP; the base for the brain-controlled robot session.', es: 'Cinemática directa, simulación y programación de un brazo con servos, seguido de control en red por TCP/IP; la base para la sesión de robot controlado con el cerebro.' },
     url: 'https://github.com/rafaelhernandezrios/RoboticsWorkshop-Communication',
   },
+];
+
+export type PressKind = 'press' | 'podcast' | 'award';
+export const pressKinds: Record<PressKind, L> = {
+  press: { en: 'Press', es: 'Prensa' },
+  podcast: { en: 'Podcast / radio', es: 'Podcast / radio' },
+  award: { en: 'Award', es: 'Premio' },
+};
+export interface PressItem { date: string; outlet: string; title: string; kind: PressKind; url: string }
+
+/** Press, podcasts and awards that name me — newest first. Titles as published. */
+export const press: PressItem[] = [
+  { date: '2026-11', outlet: 'Milenio', kind: 'press', title: 'Estudiante de la UAEH desarrolla plataforma de entrenamiento médico que mide señales cerebrales', url: 'https://www.milenio.com/ciencia-y-salud/estudiante-desarrolla-plataforma-mide-senales-cerebrales' },
+  { date: '2026-11', outlet: 'News Hidalgo', kind: 'press', title: 'Doctorando de la UAEH desarrolla simulador neuronal para revolucionar la enseñanza médica en Japón', url: 'https://www.newshidalgo.com.mx/doctorando-de-la-uaeh-desarrolla-simulador-neuronal-para-revolucionar-la-ensenanza-medica-en-japon/' },
+  { date: '2026-11', outlet: 'Effetá', kind: 'press', title: 'Estudiante de la UAEH desarrolla en Japón simulador médico que responde a la actividad cerebral', url: 'https://www.effeta.info/estudiante-uaeh-desarrolla-japon-simulador-medico-responde-actividad/' },
+  { date: '2026-01', outlet: 'IEEE/SICE SII 2026 · Cancún', kind: 'award', title: 'IEEE IES-SYPA award for “A Web-Based Multi-Robot Teleoperation Platform: Architecture, Implementation, and User Evaluation”', url: 'https://sice-si.org/SII2026/awards/' },
+  { date: '2026-01', outlet: 'TECNOVERSO · Suma Radio', kind: 'podcast', title: 'Sistemas Neuro Adaptativos, con el Dr. Omar Domínguez', url: 'https://open.spotify.com/episode/3d37WselkpFPmGVIgqaci0' },
+  { date: '2024-12', outlet: 'La Jornada', kind: 'press', title: 'Reconoce ANUIES a 20 estudiantes por capacitación tecnológica en Japón', url: 'https://www.jornada.com.mx/noticia/2024/12/06/sociedad/reconoce-anuies-a-20-estudiantes-por-capacitacion-tecnologica-en-japon-8752' },
+  { date: '2022-11', outlet: 'MEXJAPON · Embajada de México en Japón', kind: 'podcast', title: 'En la frontera entre la robótica y lo humano', url: 'https://creators.spotify.com/pod/profile/embamex-japn/episodes/EmbamexJP--MEXJAPON-79--e1c4blf' },
+  { date: '2021-12', outlet: 'Quadratín Hidalgo', kind: 'press', title: 'Desarrolla Hidalgo neurotecnología para la salud (Expo 2020 Dubái)', url: 'https://hidalgo.quadratin.com.mx/politica/desarrolla-hidalgo-neurotecnologia-para-la-salud/' },
 ];
 
 export const skills: { group: L; items: string[] }[] = [

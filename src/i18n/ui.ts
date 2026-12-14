@@ -121,6 +121,11 @@ export const ui = {
     lead: { en: 'Teaching is half of what I do: hands-on workshops, talks and programs for students and teachers.', es: 'Enseñar es la mitad de lo que hago: talleres prácticos, charlas y programas para estudiantes y docentes.' },
     material: { en: 'Material', es: 'Material' },
   },
+  press: {
+    kicker: { en: 'Press & recognition', es: 'Prensa y reconocimientos' },
+    title: { en: 'In the media', es: 'En los medios' },
+    lead: { en: 'Coverage, interviews and awards about my work.', es: 'Notas, entrevistas y premios sobre mi trabajo.' },
+  },
   instagram: {
     title: { en: 'Life in Japan', es: 'Vida en Japón' },
     lead: { en: 'Robots, travel and culture — latest posts from my Instagram.', es: 'Robots, viajes y cultura: lo más reciente de mi Instagram.' },

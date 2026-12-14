@@ -8,7 +8,7 @@ import Contact from '../components/Contact.astro';
 import portrait from '../assets/photos/rafael.jpg';
 import phdFigure from '../assets/projects/phd-regional-theta-alpha.png';
 import { featuredProjects } from '../data/projects';
-import { highlights, publications, pubVenuesNote, skills, talks, talkKinds, person, instagramPosts } from '../data/site';
+import { highlights, publications, pubVenuesNote, skills, talks, talkKinds, person, instagramPosts, press, pressKinds } from '../data/site';
 import { type Lang, ui, t, localePath } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -128,6 +128,29 @@ const [lead, ...rest] = featuredProjects;
               <p>{t(h.text, lang)}</p>
               <span class="hl__date">{h.date}</span>
             </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Press -->
+  <section id="press" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">{t(ui.press.kicker, lang)}</p>
+        <h2>{t(ui.press.title, lang)}</h2>
+        <p>{t(ui.press.lead, lang)}</p>
+      </div>
+      <ul class="press">
+        {press.map((n) => (
+          <li class="reveal">
+            <a href={n.url} target="_blank" rel="noopener">
+              <span class={`chip press__kind press__kind--${n.kind}`}>{t(pressKinds[n.kind], lang)}</span>
+              <span class="press__outlet">{n.outlet} · {n.date}</span>
+              <span class="press__title">{n.title}</span>
+              <span class="press__go">↗</span>
+            </a>
           </li>
         ))}
       </ul>
@@ -316,4 +339,13 @@ const [lead, ...rest] = featuredProjects;
   .ig__more { margin-top: 2rem; text-align: center; }
   @media (max-width: 950px) { .ig { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .ig { grid-template-columns: 1fr; } }
+  .press { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .press a { position: relative; display: grid; gap: 0.45rem; height: 100%; padding: 1.2rem 2.6rem 1.3rem 1.3rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s; }
+  .press a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .press .chip { justify-self: start; }
+  .press__kind--award { background: #fdecc8; }
+  .press__outlet { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+  .press__title { font-weight: 600; line-height: 1.35; }
+  .press__go { position: absolute; top: 1.1rem; right: 1.1rem; color: var(--muted); }
+  @media (max-width: 700px) { .press { grid-template-columns: 1fr; } }
 </style>
