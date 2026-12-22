@@ -148,12 +148,13 @@ export const pubVenuesNote: L = {
   es: 'Hay más manuscritos sobre entrenamiento quirúrgico neuroadaptativo en preparación.',
 };
 
-export type TalkKind = 'talk' | 'workshop' | 'program' | 'training';
+export type TalkKind = 'talk' | 'workshop' | 'program' | 'training' | 'radio';
 export const talkKinds: Record<TalkKind, L> = {
   talk: { en: 'Talk', es: 'Charla' },
   workshop: { en: 'Workshop', es: 'Taller' },
   program: { en: 'Program', es: 'Programa' },
   training: { en: 'Teacher training', es: 'Capacitación docente' },
+  radio: { en: 'Radio interview', es: 'Entrevista de radio' },
 };
 
 export interface Talk { date: L; kind: TalkKind; title: L; where: L; text: L; url?: string }
@@ -193,15 +194,15 @@ export const talks: Talk[] = [
     date: { en: 'Aug 2026', es: 'ago 2026' },
     kind: 'talk',
     title: { en: 'Neuroadaptive systems: EEG, robotics and virtual reality', es: 'Sistemas neuroadaptativos: EEG, robótica y realidad virtual' },
-    where: { en: 'UAEH and CBTIS 222, Mexico', es: 'UAEH y CBTIS 222, México' },
-    text: { en: 'Two talks on the same theme adapted to university and high-school audiences, combining my doctoral research with robotics and VR projects from Mirai.', es: 'Dos charlas con el mismo tema adaptadas a público universitario y de bachillerato, combinando mi investigación doctoral con proyectos de robótica y VR de Mirai.' },
+    where: { en: 'CBTIS 222, Hidalgo, Mexico', es: 'CBTIS 222, Hidalgo, México' },
+    text: { en: 'Talk for high-school students, combining my doctoral research with robotics and VR projects from Mirai.', es: 'Charla para estudiantes de bachillerato, combinando mi investigación doctoral con proyectos de robótica y VR de Mirai.' },
   },
   {
     date: { en: 'Jun 3, 2026', es: '3 jun 2026' },
-    kind: 'talk',
-    title: { en: 'Talk at SUMA university', es: 'Plática en la universidad SUMA' },
-    where: { en: 'SUMA university, Mexico', es: 'Universidad SUMA, México' },
-    text: { en: 'Invited talk on my work in robotics and neurotechnology in Japan.', es: 'Plática invitada sobre mi trabajo en robótica y neurotecnología en Japón.' },
+    kind: 'radio',
+    title: { en: 'The human–machine relationship and assessing cognitive load with EEG', es: 'La relación hombre–máquina y la evaluación de la carga cognitiva con EEG' },
+    where: { en: 'TECNOVERSO, SUMA Radio 99.7 FM (UAEH), Pachuca', es: 'TECNOVERSO, SUMA Radio 99.7 FM (UAEH), Pachuca' },
+    text: { en: 'My second appearance on the show, after the January 2026 interview.', es: 'Mi segunda participación en el programa, después de la entrevista de enero de 2026.' },
   },
   {
     date: { en: '2026', es: '2026' },
