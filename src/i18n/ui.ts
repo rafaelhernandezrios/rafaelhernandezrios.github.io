@@ -30,17 +30,17 @@ export const ui = {
     contact: { en: 'Contact', es: 'Contacto' },
   },
   hero: {
-    kicker: { en: 'Osaka, Japan · Mexico', es: 'Osaka, Japón · México' },
+    kicker: { en: 'Osaka, Japan · Lead Engineer · PhD Candidate', es: 'Osaka, Japón · Lead Engineer · Doctorando' },
     title: {
-      en: 'I build systems where brains, robots and virtual worlds meet.',
-      es: 'Construyo sistemas donde se encuentran cerebros, robots y mundos virtuales.',
+      en: 'Robotics Engineer & Neurotechnology Researcher',
+      es: 'Ingeniero en robótica e investigador en neurotecnología',
     },
     lead: {
-      en: 'Lead Engineer at Mirai Innovation Research Institute and PhD candidate in Computer Science (UAEH). I design neuroadaptive systems: EEG that measures cognitive load and feeds it back into robots, VR and training simulators.',
-      es: 'Lead Engineer en Mirai Innovation Research Institute y doctorando en Ciencias Computacionales (UAEH). Diseño sistemas neuroadaptativos: EEG que mide la carga cognitiva y la retroalimenta a robots, realidad virtual y simuladores de entrenamiento.',
+      en: 'I use brain signals to study how robots and virtual reality simulators can adapt to the people training with them.',
+      es: 'Estudio cómo usar señales cerebrales para que los robots y los simuladores de realidad virtual se adapten a quienes entrenan con ellos.',
     },
-    ctaWork: { en: 'See my work', es: 'Ver mi trabajo' },
-    ctaContact: { en: 'Get in touch', es: 'Contáctame' },
+    ctaResearch: { en: 'Explore research', es: 'Investigación' },
+    ctaWork: { en: 'View projects', es: 'Ver proyectos' },
   },
   about: {
     title: { en: 'About', es: 'Sobre mí' },

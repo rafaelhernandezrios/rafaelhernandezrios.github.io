@@ -15,6 +15,17 @@ npm run build      # outputs ./dist
 npm run github     # refresh src/data/github.json from the GitHub API (optional)
 ```
 
+## Navigation
+
+Both languages share `HomeView.astro` and `ProfileView.astro` in `src/views/`.
+The landing page features selected work, three recent publications, milestones and contact.
+Keep the same route names under `/` and `/es/` for the language switcher.
+
+- `research/` — doctoral methods, figure, project links and full bibliography
+- `projects/` — filterable case studies and public GitHub repositories
+- `about/` — bio, stats, highlights, skills and Instagram
+- `press/` and `talks/` — media coverage, awards, talks and teaching materials
+
 ## Where to edit things
 
 | What | File |

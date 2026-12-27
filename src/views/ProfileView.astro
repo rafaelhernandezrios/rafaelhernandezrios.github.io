@@ -1,0 +1,328 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import portrait from '../assets/photos/rafael.jpg';
+import phdFigure from '../assets/projects/phd-regional-theta-alpha.png';
+import { stats, highlights, publications, pubVenuesNote, skills, talks, talkKinds, person, instagramPosts, press, pressKinds } from '../data/site';
+import { type Lang, ui, t, localePath } from '../i18n/ui';
+
+interface Props { lang: Lang; page: 'about' | 'research' | 'press' | 'talks' }
+const { lang, page } = Astro.props;
+const descriptions = {
+  about: ui.about.body[lang][0],
+  research: t(ui.research.lead, lang),
+  press: t(ui.press.lead, lang),
+  talks: t(ui.talks.lead, lang),
+};
+const sections = ['about', 'research', 'press', 'talks'] as const;
+---
+<Base lang={lang} title={t(ui.nav[page], lang) + ' | Rafael Hernández'} description={descriptions[page]}>
+  <header class="profile section--dark">
+    <div class="container">
+      <h1>{t(ui.nav[page], lang)}</h1>
+      <nav aria-label={lang === 'es' ? 'Más sobre Rafael' : 'More about Rafael'}>
+        {sections.filter(key => key !== page).map(key => (
+          <a href={localePath('/' + key + '/', lang)}>{t(ui.nav[key], lang)} →</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+  {page === 'about' && <>
+  <section id="about" class="section">
+    <div class="container about">
+      <div class="about__text">
+        <h2>Rafael Hernández</h2>
+        <div class="about__body">
+          {ui.about.body[lang].map((para, i) => <p class:list={['reveal', { big: i === 0 }]}>{para}</p>)}
+        </div>
+        <dl class="facts stats">
+          {stats.map((s) => <div><dt>{s.n}</dt><dd>{t(s.l, lang)}</dd></div>)}
+        </dl>
+        <dl class="facts reveal">
+          {ui.about.facts.map((f) => <div><dt>{t(f.k, lang)}</dt><dd>{t(f.v, lang)}</dd></div>)}
+        </dl>
+      </div>
+      <figure class="about__photo reveal">
+        <Image src={portrait} alt={lang === 'es' ? 'Rafael interactuando con un robot androide' : 'Rafael interacting with an android robot'} widths={[480, 800]} sizes="(max-width: 900px) 100vw, 440px" />
+      </figure>
+    </div>
+  </section>
+  <section id="highlights" class="section section--tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">{t(ui.highlights.title, lang)}</p>
+        <h2>{t(ui.highlights.lead, lang)}</h2>
+      </div>
+      <ul class="hl">
+        {highlights.map((h) => (
+          <li class="reveal">
+            <Image src={h.image} alt={t(h.title, lang)} widths={[480, 800]} sizes="(max-width: 900px) 100vw, 380px" />
+            <div class="hl__body">
+              <span class="chip">{t(h.tag, lang)}</span>
+              <h3>{t(h.title, lang)}</h3>
+              <p>{t(h.text, lang)}</p>
+              <span class="hl__date">{h.date}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section skills-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="kicker">{t(ui.skills.title, lang)}</h2>
+      </div>
+      <div class="skills">
+        {skills.map((g) => (
+          <div class="reveal">
+            <h3>{t(g.group, lang)}</h3>
+            <ul>{g.items.map((s) => <li class="chip">{s}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="instagram" class="section section--tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Instagram · @{person.instagramUser}</p>
+        <h2>{t(ui.instagram.title, lang)}</h2>
+        <p>{t(ui.instagram.lead, lang)}</p>
+      </div>
+      <ul class="ig">
+        {instagramPosts.map((code) => (
+          <li class="reveal">
+            <iframe
+              src={`https://www.instagram.com/p/${code}/embed/`}
+              title={`Instagram post ${code}`}
+              loading="lazy"
+              scrolling="no"
+              allowtransparency="true"
+            ></iframe>
+          </li>
+        ))}
+      </ul>
+      <p class="ig__more reveal">
+        <a class="btn btn--ghost" href={person.instagram} target="_blank" rel="me noopener">{t(ui.instagram.follow, lang)} ↗</a>
+      </p>
+    </div>
+  </section>
+  </>}
+  {page === 'research' && <>
+  <section id="research" class="section section--dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">{t(ui.research.kicker, lang)}</p>
+        <h2>{t(ui.research.title, lang)}</h2>
+        <p>{t(ui.research.lead, lang)}</p>
+      </div>
+      <ol class="loop">
+        {ui.research.steps.map((s, i) => (
+          <li class="reveal" style={`transition-delay:${i * 80}ms`}>
+            <span class="loop__n">0{i + 1}</span>
+            <h3>{t(s.t, lang)}</h3>
+            <p>{t(s.d, lang)}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="research__grid">
+        <figure class="figure reveal">
+          <Image src={phdFigure} alt={t(ui.research.figureCaption, lang)} widths={[640, 1040, 1600]} sizes="(max-width: 900px) 100vw, 700px" />
+          <figcaption>{t(ui.research.figureCaption, lang)}</figcaption>
+        </figure>
+        <div class="side reveal">
+          <p>{lang === 'es' ? 'El índice se calcula en ventanas de 1 s sobre EEG filtrado y se compara contra la línea base de cada persona; la componente alfa parietal es la que más impulsa el efecto.' : 'The index is computed on 1-s windows of filtered EEG and compared against each person’s own baseline; parietal alpha is the component that drives most of the effect.'}</p>
+          <a class="btn btn--ghost" href={localePath('/projects/eeg-cognitive-load/', lang)}>{lang === 'es' ? 'Ver el proyecto de doctorado' : 'See the PhD project'} →</a>
+          <a class="btn btn--ghost" href={localePath('/projects/suture-trainer/', lang)}>SutureTrainer →</a>
+        </div>
+      </div>
+      <div id="publications" class="pubs reveal">
+        <div class="pubs__head">
+          <h3>{t(ui.research.pubsTitle, lang)}</h3>
+          <a href={person.orcid} target="_blank" rel="noopener">ORCID ↗</a>
+        </div>
+        <ol>
+          {publications.map((p) => (
+            <li>
+              <span class="pubs__year">{p.year}</span>
+              <div>
+                {p.url ? <a class="pubs__title" href={p.url} target="_blank" rel="noopener">{p.title} <span aria-hidden="true">↗</span></a> : <span class="pubs__title">{p.title}</span>}
+                <span class="pubs__authors">{p.authors}</span>
+                <span class="pubs__venue"><span class="chip">{t(p.kind, lang)}</span> {p.venue}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="pubs__note">{t(pubVenuesNote, lang)}</p>
+      </div>
+    </div>
+  </section>
+  </>}
+  {page === 'press' && <>
+  <section id="press" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">{t(ui.press.kicker, lang)}</p>
+        <h2>{t(ui.press.title, lang)}</h2>
+        <p>{t(ui.press.lead, lang)}</p>
+      </div>
+      <ul class="press">
+        {press.map((n) => (
+          <li class="reveal">
+            <a href={n.url} target="_blank" rel="noopener">
+              <Image class="press__img" src={n.image} alt="" widths={[200, 400]} sizes="160px" />
+              <span class="press__text">
+                <span class={`chip press__kind press__kind--${n.kind}`}>{t(pressKinds[n.kind], lang)}</span>
+                <span class="press__outlet">{n.outlet} · {n.date}</span>
+                <span class="press__title">{n.title}</span>
+              </span>
+              <span class="press__go">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  </>}
+  {page === 'talks' && <>
+  <section id="talks" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>{t(ui.talks.title, lang)}</h2>
+        <p>{t(ui.talks.lead, lang)}</p>
+      </div>
+      <ol class="talks">
+        {talks.map((k) => (
+          <li class="reveal">
+            <div class="talks__when">
+              <span>{t(k.date, lang)}</span>
+              <span class={`tag tag--${k.kind}`}>{t(talkKinds[k.kind], lang)}</span>
+            </div>
+            <div class="talks__body">
+              <h3>{t(k.title, lang)}</h3>
+              <p class="talks__where">{t(k.where, lang)}</p>
+              <p>{t(k.text, lang)}</p>
+              {k.url && <a href={k.url} target="_blank" rel="noopener">{t(ui.talks.material, lang)} ↗</a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  </>}
+</Base>
+
+<style>
+  .profile { padding: 8rem 0 2.4rem; }
+  .profile h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); }
+  .profile nav { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; margin-top: 1.5rem; color: var(--signal); font-size: .95rem; }
+  .profile a { text-decoration: none; }
+  .profile a:hover { text-decoration: underline; }
+  .profile + .section { padding-top: 3rem; }
+  .facts.stats dt { font: 600 1.65rem var(--font-display); color: var(--ink); }
+  [id] { scroll-margin-top: 5rem; }
+
+  .about { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .about__body { display: grid; gap: 1.1rem; margin-top: 1.5rem; color: var(--muted); font-size: 1.05rem; }
+  .about__body .big { font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.35; color: var(--text); letter-spacing: -0.01em; }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: 2.2rem 0 0; border-top: 1px solid var(--line); }
+  .facts div { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .facts dd { margin: 0.3rem 0 0; font-weight: 500; font-size: 0.97rem; }
+  .about__photo { margin: 0; border-radius: var(--radius-lg); overflow: hidden; position: sticky; top: 96px; }
+  .about__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% center; }
+
+  .loop { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); overflow: hidden; }
+  .loop li { background: var(--ink); padding: 1.6rem 1.4rem 1.8rem; display: grid; gap: 0.6rem; align-content: start; position: relative; }
+  .loop li:not(:last-child)::after { content: '→'; position: absolute; right: -0.55rem; top: 1.55rem; z-index: 1; color: var(--accent); font-size: 0.9rem; background: var(--ink); line-height: 1; }
+  .loop__n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
+  .loop h3 { font-size: 1.3rem; color: #fff; }
+  .loop p { color: var(--muted-dark); font-size: 0.93rem; }
+  .research__grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: center; }
+  .figure { margin: 0; background: #fff; border-radius: var(--radius-lg); padding: 1rem; }
+  .figure img { width: 100%; height: auto; border-radius: 8px; }
+  .figure figcaption { color: var(--muted); font-size: 0.82rem; padding: 0.8rem 0.3rem 0.2rem; }
+  .side { display: grid; gap: 1rem; color: var(--muted-dark); font-size: 1rem; }
+  .side .btn { justify-self: start; }
+  .pubs { margin-top: 3rem; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2.2rem); }
+  .pubs__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
+  .pubs__head h3 { font-size: 1.4rem; color: #fff; }
+  .pubs__head a { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); text-decoration: none; }
+  .pubs ol { list-style: none; padding: 0; margin: 0; display: grid; }
+  .pubs li { display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line-dark); }
+  .pubs__year { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); padding-top: 0.15rem; }
+  .pubs li div { display: grid; gap: 0.3rem; }
+  .pubs__title { color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; line-height: 1.4; }
+  a.pubs__title:hover { color: var(--accent); }
+  .pubs__title span { color: var(--muted-dark); font-weight: 400; }
+  .pubs__authors { font-size: 0.86rem; color: var(--muted-dark); }
+  .pubs__venue { font-size: 0.86rem; color: #c9d2e0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .pubs__note { font-size: 0.86rem; color: var(--muted-dark); margin-top: 1rem; }
+
+  .talks { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .talks li { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+  .talks__when { display: grid; gap: 0.6rem; align-content: start; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .tag { justify-self: start; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.55rem; border-radius: 999px; color: var(--ink); }
+  .tag--talk { background: #ffd9d3; }
+  .tag--workshop { background: #cdeee9; }
+  .tag--program { background: #e2dcff; }
+  .tag--training { background: #fde7c4; }
+  .tag--radio { background: #d6e6fb; }
+  .talks__body { display: grid; gap: 0.45rem; max-width: 46rem; }
+  .talks__body h3 { font-size: 1.25rem; }
+  .talks__where { font-weight: 500; color: var(--text) !important; font-size: 0.95rem; }
+  .talks__body p { color: var(--muted); font-size: 0.97rem; }
+  .talks__body a { justify-self: start; font-weight: 600; font-size: 0.9rem; color: var(--accent-2); text-decoration: none; }
+
+  .hl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .hl li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+  .hl img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .hl__body { padding: 1.3rem 1.4rem 1.5rem; display: grid; gap: 0.55rem; align-content: start; }
+  .hl__body .chip { justify-self: start; }
+  .hl h3 { font-size: 1.2rem; }
+  .hl p { color: var(--muted); font-size: 0.95rem; }
+  .hl__date { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+
+  .skills-section { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .skills-section .section-head { margin-bottom: 1.5rem; }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
+  .skills h3 { font-size: 1.05rem; margin-bottom: 0.8rem; }
+  .skills ul { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin: 0; }
+  .skills .chip { font-size: 0.78rem; color: var(--text); background: #fff; }
+
+  @media (max-width: 1000px) {
+    .hl { grid-template-columns: repeat(2, 1fr); }
+    .loop { grid-template-columns: repeat(2, 1fr); }
+    .loop li::after { display: none; }
+    .research__grid { grid-template-columns: 1fr; }
+    .talks li { grid-template-columns: 1fr; gap: 0.8rem; }
+  }
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; }
+    .about__photo { position: static; order: -1; }
+    .about__photo img { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 700px) {
+    .hl, .skills { grid-template-columns: 1fr; }
+    .loop { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+  }
+  .ig { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .ig li { border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .ig iframe { display: block; width: 100%; height: 560px; border: 0; }
+  .ig__more { margin-top: 2rem; text-align: center; }
+  @media (max-width: 950px) { .ig { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .ig { grid-template-columns: 1fr; } }
+  .press { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .press a { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 1.1rem; align-items: center; height: 100%; padding: 0.9rem 2.6rem 0.9rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s; }
+  .press a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .press .chip { justify-self: start; }
+  .press__img { width: 150px; height: 110px; object-fit: cover; border-radius: calc(var(--radius) - 4px); background: var(--line); }
+  .press__text { display: grid; gap: 0.45rem; }
+  .press__kind--award { background: #fdecc8; }
+  .press__outlet { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+  .press__title { font-weight: 600; line-height: 1.35; }
+  .press__go { position: absolute; top: 1.1rem; right: 1.1rem; color: var(--muted); }
+  @media (max-width: 700px) { .press { grid-template-columns: 1fr; } .press a { grid-template-columns: 100px 1fr; } .press__img { width: 100px; height: 80px; } }
+</style>
