@@ -1,0 +1,17 @@
+---
+import { person } from '../data/site';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; dark?: boolean }
+const { lang, dark = false } = Astro.props;
+---
+<div class:list={['academic', { dark }]}>
+  <a href={'/cv/Rafael-Hernandez-' + lang + '.pdf'} download>{lang === 'es' ? 'Descargar CV' : 'Download CV'} ↓</a>
+  <a href="https://scholar.google.com/citations?user=6J9FATAAAAAJ" rel="noopener" target="_blank">Google Scholar ↗</a>
+  <a href={person.orcid} rel="noopener" target="_blank">ORCID ↗</a>
+</div>
+<style>
+  .academic { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.25rem; color:#10675f; }
+  .academic.dark { color:var(--signal); }
+  .academic a { font-size:.94rem; font-weight:600; text-decoration:none; padding:.45rem 0; }
+  .academic a:hover { text-decoration:underline; text-underline-offset:.3em; }
+</style>

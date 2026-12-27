@@ -30,12 +30,12 @@ const href = localePath(`/projects/${p.slug}/`, lang);
 </article>
 
 <style>
-  .card { --card-accent: var(--accent); position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s; }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(12, 20, 36, 0.45); border-color: color-mix(in srgb, var(--card-accent) 50%, transparent); }
+  .card { --card-accent: var(--accent); position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 24px 50px -28px rgba(12, 20, 36, 0.45); border-color: color-mix(in srgb, var(--card-accent) 50%, transparent); }
   .card__link { position: absolute; inset: 0; z-index: 2; }
   .card__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); }
   .card__media :global(img), .card__media :global(svg) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-  .card:hover .card__media :global(img), .card:hover .card__media :global(svg) { transform: scale(1.04); }
+  .card:hover .card__media :global(img), .card:hover .card__media :global(svg) { transform: scale(1.02); }
   .card__media :global(img.contain) { object-fit: contain; background: #fff; padding: 0.75rem; }
   .card:hover .card__media :global(img.contain) { transform: none; }
   .card__body { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.4rem 1.5rem 1.5rem; flex: 1; }
@@ -54,4 +54,6 @@ const href = localePath(`/projects/${p.slug}/`, lang);
     .card--large h3 { font-size: 1.85rem; }
     .card--large p { font-size: 1.05rem; }
   }
+  .card__stack .chip { border:0; border-radius:0; background:none; padding:0; }
+  .card__stack li + li::before { content:"·"; margin-right:.5rem; }
 </style>

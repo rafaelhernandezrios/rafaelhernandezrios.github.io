@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import AcademicLinks from '../components/AcademicLinks.astro';
 import Base from '../layouts/Base.astro';
-import portrait from '../assets/photos/rafael.jpg';
+import portrait from '../assets/photos/rafael-profile.png';
 import phdFigure from '../assets/projects/phd-regional-theta-alpha.png';
 import { stats, highlights, publications, pubVenuesNote, skills, talks, talkKinds, person, instagramPosts, press, pressKinds } from '../data/site';
 import { type Lang, ui, t, localePath } from '../i18n/ui';
@@ -14,6 +15,13 @@ const descriptions = {
   press: t(ui.press.lead, lang),
   talks: t(ui.talks.lead, lang),
 };
+const es = lang === 'es';
+const career = [
+  [es ? '2023 – presente' : '2023 – present', 'Lead Engineer', 'Mirai Innovation Research Institute · Osaka'],
+  ['2020 – 2023', es ? 'Ingeniero de I+D' : 'R&D Engineer', 'Mirai Innovation Research Institute · Osaka'],
+  ['2020 – 2023', es ? 'Ingeniero en robótica' : 'Robotics Engineer', 'Keisuugiken · Osaka'],
+  [es ? 'Mar – may 2020' : 'Mar – May 2020', es ? 'Prácticas de ingeniería' : 'Engineering intern', 'Mirai Innovation Research Institute · Osaka'],
+];
 const sections = ['about', 'research', 'press', 'talks'] as const;
 ---
 <Base lang={lang} title={t(ui.nav[page], lang) + ' | Rafael Hernández'} description={descriptions[page]}>
@@ -38,13 +46,20 @@ const sections = ['about', 'research', 'press', 'talks'] as const;
         <dl class="facts stats">
           {stats.map((s) => <div><dt>{s.n}</dt><dd>{t(s.l, lang)}</dd></div>)}
         </dl>
-        <dl class="facts reveal">
-          {ui.about.facts.map((f) => <div><dt>{t(f.k, lang)}</dt><dd>{t(f.v, lang)}</dd></div>)}
-        </dl>
+        <div class="career">
+          <h2>{es ? 'Trayectoria profesional' : 'Professional experience'}</h2>
+          <ol>
+            {career.map(([dates, role, org]) => (
+              <li><span>{dates}</span><strong>{role}</strong>{org}</li>
+            ))}
+          </ol>
+        </div>
       </div>
-      <figure class="about__photo reveal">
-        <Image src={portrait} alt={lang === 'es' ? 'Rafael interactuando con un robot androide' : 'Rafael interacting with an android robot'} widths={[480, 800]} sizes="(max-width: 900px) 100vw, 440px" />
-      </figure>
+      <aside class="about__photo">
+        <Image src={portrait} alt="Edgar Rafael Hernández Ríos" widths={[400, 800]} sizes="(max-width: 900px) 85vw, 400px" loading="eager" />
+        <p>{es ? 'Doctorado en Ciencias Computacionales en curso' : 'PhD candidate in Computer Science'} · Universidad Autónoma del Estado de Hidalgo</p>
+        <AcademicLinks lang={lang} />
+      </aside>
     </div>
   </section>
   <section id="highlights" class="section section--tint">
@@ -140,7 +155,7 @@ const sections = ['about', 'research', 'press', 'talks'] as const;
       <div id="publications" class="pubs reveal">
         <div class="pubs__head">
           <h3>{t(ui.research.pubsTitle, lang)}</h3>
-          <a href={person.orcid} target="_blank" rel="noopener">ORCID ↗</a>
+          <AcademicLinks lang={lang} dark />
         </div>
         <ol>
           {publications.map((p) => (
@@ -230,8 +245,16 @@ const sections = ['about', 'research', 'press', 'talks'] as const;
   .facts div { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); }
   .facts dt { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .facts dd { margin: 0.3rem 0 0; font-weight: 500; font-size: 0.97rem; }
-  .about__photo { margin: 0; border-radius: var(--radius-lg); overflow: hidden; position: sticky; top: 96px; }
-  .about__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% center; }
+  .about__photo { position: sticky; top: 92px; max-width: 400px; margin-inline:auto; }
+  .about__photo img { width:100%; aspect-ratio:1; border-radius:10px; }
+  .about__photo p { margin:1.2rem 0 .7rem; color:var(--muted); font-size:.96rem; }
+  .career { margin-top:3rem; }
+  .career ol { padding:0; margin:1.8rem 0 0 .35rem; list-style:none; }
+  .career li { position:relative; padding:0 0 1.7rem 1.6rem; color:var(--muted); font-size:.95rem; border-left:1px solid #b4c2c4; }
+  .career li:last-child { border-color:transparent; padding-bottom:0; }
+  .career li::before { content:''; position:absolute; top:.28rem; left:-.34rem; width:.62rem; height:.62rem; border-radius:50%; background:#14665c; }
+  .career strong { display:block; margin:.2rem 0; font:600 1.2rem var(--font-display); color:var(--ink); }
+  .career span { font: .8rem var(--font-mono); color:#14665c; }
 
   .loop { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); overflow: hidden; }
   .loop li { background: var(--ink); padding: 1.6rem 1.4rem 1.8rem; display: grid; gap: 0.6rem; align-content: start; position: relative; }
@@ -246,7 +269,7 @@ const sections = ['about', 'research', 'press', 'talks'] as const;
   .side { display: grid; gap: 1rem; color: var(--muted-dark); font-size: 1rem; }
   .side .btn { justify-self: start; }
   .pubs { margin-top: 3rem; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2.2rem); }
-  .pubs__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
+  .pubs__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
   .pubs__head h3 { font-size: 1.4rem; color: #fff; }
   .pubs__head a { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); text-decoration: none; }
   .pubs ol { list-style: none; padding: 0; margin: 0; display: grid; }
@@ -301,7 +324,7 @@ const sections = ['about', 'research', 'press', 'talks'] as const;
   @media (max-width: 900px) {
     .about { grid-template-columns: 1fr; }
     .about__photo { position: static; order: -1; }
-    .about__photo img { aspect-ratio: 16 / 10; }
+    .about__photo img { max-width: 300px; margin-inline:auto; }
   }
   @media (max-width: 700px) {
     .hl, .skills { grid-template-columns: 1fr; }

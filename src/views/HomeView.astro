@@ -1,4 +1,5 @@
 ---
+import AcademicLinks from '../components/AcademicLinks.astro';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import ProjectMedia from '../components/ProjectMedia.astro';
@@ -17,6 +18,8 @@ const description = lang === 'es'
   ? 'Edgar Rafael Hernández Ríos — Lead Engineer en Mirai Innovation (Osaka) y doctorando en Ciencias Computacionales. Proyectos de robótica, EEG, interfaces cerebro–computadora, realidad virtual e IA.'
   : 'Edgar Rafael Hernández Ríos — Lead Engineer at Mirai Innovation (Osaka) and PhD candidate in Computer Science. Projects in robotics, EEG, brain–computer interfaces, virtual reality and AI.';
 const profileLinks = ['about', 'press', 'talks'] as const;
+const flagship = featuredProjects.find(p => p.slug === 'suture-trainer');
+const selected = featuredProjects.filter(p => p !== flagship);
 const es = lang === 'es';
 const path = (url: string) => localePath(url, lang);
 const milestones = [
@@ -45,10 +48,23 @@ const milestones = [
       <h2>{es ? 'Proyectos destacados' : 'Selected work'}</h2>
       <a href={path('/projects/')}>{t(ui.projects.all, lang)} →</a>
     </div>
+    {flagship && (
+      <a class="feature" href={path('/projects/suture-trainer/')}>
+        <div class="media"><ProjectMedia project={flagship} lang={lang} sizes="(max-width: 760px) 100vw, 690px" /></div>
+        <div class="story">
+          <span class="kicker">{es ? 'Proyecto doctoral' : 'Doctoral project'} · UAEH</span>
+          <h3>SutureTrainer</h3>
+          <p>{es
+            ? 'Diseñé un simulador de sutura laparoscópica que combina realidad virtual y un dispositivo háptico. Uso el EEG para estudiar cuándo ajustar la dificultad de cada ejercicio.'
+            : 'I built a laparoscopic suturing simulator that combines virtual reality with a haptic device. I use EEG to study when to adjust the difficulty of each exercise.'}</p>
+          <span class="detail">{es ? 'Ver el simulador' : 'Explore the simulator'} →</span>
+        </div>
+      </a>
+    )}
     <div class="work">
-      {featuredProjects.map(p => (
+      {selected.map(p => (
         <a href={path('/projects/' + p.slug + '/')}>
-          <div class="media"><ProjectMedia project={p} lang={lang} sizes="(max-width: 760px) 100vw, 380px" /></div>
+          <div class="media"><ProjectMedia project={p} lang={lang} sizes="(max-width: 760px) 100vw, 580px" /></div>
           <h3>{t(p.title, lang)} <span aria-hidden="true">↗</span></h3>
           <p>{t(p.tagline, lang)}</p>
         </a>
@@ -58,7 +74,7 @@ const milestones = [
   <section class="section section--dark">
     <div class="container split">
       <div>
-        <p class="kicker">{t(ui.nav.research, lang)}</p>
+        <p class="kicker">{es ? 'Investigación actual' : 'Current research'}</p>
         <h2>{t(ui.research.title, lang)}</h2>
         <p class="summary">{es
           ? '¿Puede un simulador detectar cuándo una tarea exige demasiado? En mi doctorado uso EEG para estudiar la carga mental durante el entrenamiento de sutura laparoscópica.'
@@ -73,6 +89,7 @@ const milestones = [
           </a>
         ))}
         <a class="more" href={path('/research/#publications')}>{es ? 'Todas las publicaciones' : 'All publications'} →</a>
+        <AcademicLinks lang={lang} dark />
       </div>
     </div>
   </section>
@@ -104,10 +121,18 @@ const milestones = [
   a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
   .heading, nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1rem 1.6rem; }
   .heading { justify-content: space-between; margin-bottom: 2.4rem; }
-  .work, .split { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .work, .split { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .feature { display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(0,1fr); align-items:center; gap:clamp(2rem,5vw,4rem); padding-bottom:clamp(2rem,4vw,3.5rem); border-bottom:1px solid var(--line); margin-bottom:clamp(2rem,4vw,3.5rem); }
+  .feature .media { margin:0; aspect-ratio: 1.6; }
+  .feature h3 { font-size:clamp(2rem,3.7vw,3.4rem); letter-spacing:-.045em; }
+  .feature p { margin:1rem 0 1.5rem; font-weight:400; color:var(--muted); max-width:42ch; }
+  .feature .kicker { color:#98412f; }
+  .detail { color:#11665f; }
+  .feature:hover { text-decoration:none; }
+  .feature:hover .detail { text-decoration:underline; text-underline-offset:.3em; }
   .work a:hover { text-decoration: none; }
   .work a:hover h3 { text-decoration: underline; }
-  .media { aspect-ratio: 3/2; overflow: hidden; border-radius: var(--radius); margin-bottom: 1.25rem; }
+  .media { aspect-ratio: 16/9; overflow: hidden; border-radius: 9px; margin-bottom: 1.25rem; }
   .media :global(img), .media :global(svg) { width: 100%; height: 100%; object-fit: cover; }
   .work p { margin-top: .7rem; font-size: 1rem; color: var(--muted); font-weight: 400; }
   .split { grid-template-columns: 4fr 5fr; gap: clamp(2.2rem, 8vw, 7rem); }
@@ -121,9 +146,9 @@ const milestones = [
   .section--dark .row { border-color: var(--line-dark); color: inherit; }
   .section--dark .row span { color: var(--accent); }
   .more, nav { margin-top: 1.4rem; }
-  .more { display: inline-block; }
+  .more { display: inline-block; margin-bottom:.8rem; }
   @media(max-width: 760px) {
-    .work, .split { grid-template-columns: 1fr; gap: 2.4rem; }
+    .feature, .work, .split { grid-template-columns: 1fr; gap: 2.4rem; }
     .media { aspect-ratio: 16/9; }
     .row { gap: .75rem; font-size: 1rem; }
   }
