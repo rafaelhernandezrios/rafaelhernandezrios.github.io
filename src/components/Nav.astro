@@ -8,6 +8,7 @@ const links = [
   { href: localePath('/research/', lang), label: t(ui.nav.research, lang) },
   { href: localePath('/projects/', lang), label: t(ui.nav.projects, lang) },
   { href: localePath('/about/', lang), label: t(ui.nav.about, lang) },
+  { href: localePath('/press/', lang), label: t(ui.nav.press, lang) },
   { href: `${home}#contact`, label: t(ui.nav.contact, lang) },
 ];
 const other: Lang = lang === 'en' ? 'es' : 'en';
@@ -71,9 +72,13 @@ const otherHref = altPath(Astro.url.pathname, other);
   .nav.is-open .burger span:first-child { transform: translateY(3.25px) rotate(45deg); }
   .nav.is-open .burger span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
 
+  @media (min-width: 881px) and (max-width: 1024px) {
+    .nav__links a { padding-inline: 0.45rem; white-space: nowrap; }
+  }
+
   @media (max-width: 880px) {
     .burger { display: grid; }
-    .nav__links { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; padding: 0.75rem 1.25rem 1.5rem; background: rgba(12, 20, 36, 0.97); border-bottom: 1px solid var(--line-dark); display: none; }
+    .nav__links { position: absolute; top: 68px; max-height: calc(100dvh - 68px); overflow-y: auto; left: 0; right: 0; flex-direction: column; padding: 0.75rem 1.25rem 1.5rem; background: rgba(12, 20, 36, 0.97); border-bottom: 1px solid var(--line-dark); display: none; }
     .nav.is-open .nav__links { display: flex; }
     .nav__links a { display: block; font-size: 1.05rem; padding: 0.8rem 0.5rem; }
     .brand__name { font-size: 0.98rem; }
