@@ -175,7 +175,7 @@ const sections = ['about', 'research', 'press', 'talks'] as const;
               <span class="press__text">
                 <span class={`chip press__kind press__kind--${n.kind}`}>{t(pressKinds[n.kind], lang)}</span>
                 <span class="press__outlet">{n.outlet} · {n.date}</span>
-                <span class="press__title">{n.title}</span>
+                <span class="press__title">{t(n.title, lang)}</span>
               </span>
               <span class="press__go">↗</span>
             </a>

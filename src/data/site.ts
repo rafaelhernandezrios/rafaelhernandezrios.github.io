@@ -3,6 +3,9 @@ import type { L } from '../i18n/ui';
 
 import nyAward from '../assets/photos/ny-outstanding-presentation.jpg';
 import expoDubai from '../assets/photos/expo-dubai.jpg';
+import expoBooth from '../assets/projects/expo-osaka-vr-booth.jpg';
+import expoEeg from '../assets/projects/expo-osaka-vr-eeg.jpg';
+import jcansat from '../assets/projects/j-cansat.jpg';
 import expoOsaka from '../assets/photos/expo-osaka.jpg';
 import retoAnuies from '../assets/photos/retoanuies.jpg';
 import miraiConference from '../assets/photos/miraiconference.jpg';
@@ -244,22 +247,51 @@ export const talks: Talk[] = [
   },
 ];
 
-export type PressKind = 'press' | 'podcast' | 'award';
+export type PressKind = 'project' | 'exhibit' | 'press' | 'podcast' | 'award';
 export const pressKinds: Record<PressKind, L> = {
+  project: { en: 'Project coverage', es: 'Cobertura del proyecto' },
+  exhibit: { en: 'Official exhibit', es: 'Ficha oficial' },
   press: { en: 'Press', es: 'Prensa' },
   podcast: { en: 'Podcast / radio', es: 'Podcast / radio' },
   award: { en: 'Award', es: 'Premio' },
 };
-export interface PressItem { date: string; outlet: string; title: string; kind: PressKind; url: string; image: ImageMetadata }
+export interface PressItem { date: string; outlet: string; title: string | L; kind: PressKind; url: string; image: ImageMetadata }
 
-/** Press, podcasts and awards that name me — newest first. Titles as published. */
+/** Personal and project coverage, newest first. Localized descriptions identify team projects. */
 export const press: PressItem[] = [
   { date: '2026-11', outlet: 'Milenio', image: press_milenio, kind: 'press', title: 'Estudiante de la UAEH desarrolla plataforma de entrenamiento médico que mide señales cerebrales', url: 'https://www.milenio.com/ciencia-y-salud/estudiante-desarrolla-plataforma-mide-senales-cerebrales' },
   { date: '2026-11', outlet: 'News Hidalgo', image: press_newshidalgo, kind: 'press', title: 'Doctorando de la UAEH desarrolla simulador neuronal para revolucionar la enseñanza médica en Japón', url: 'https://www.newshidalgo.com.mx/doctorando-de-la-uaeh-desarrolla-simulador-neuronal-para-revolucionar-la-ensenanza-medica-en-japon/' },
   { date: '2026-11', outlet: 'Effetá', image: press_effeta, kind: 'press', title: 'Estudiante de la UAEH desarrolla en Japón simulador médico que responde a la actividad cerebral', url: 'https://www.effeta.info/estudiante-uaeh-desarrolla-japon-simulador-medico-responde-actividad/' },
   { date: '2026-01', outlet: 'IEEE/SICE SII 2026 · Cancún', image: press_sii, kind: 'award', title: 'IEEE IES-SYPA award for “A Web-Based Multi-Robot Teleoperation Platform: Architecture, Implementation, and User Evaluation”', url: 'https://sice-si.org/SII2026/awards/' },
   { date: '2026-01', outlet: 'TECNOVERSO · Suma Radio', image: press_tecnoverso, kind: 'podcast', title: 'Sistemas Neuro Adaptativos, con el Dr. Omar Domínguez', url: 'https://open.spotify.com/episode/3d37WselkpFPmGVIgqaci0' },
+  {
+    date: '2025', outlet: 'Osaka Chamber of Commerce and Industry · JA / EN',
+    image: expoBooth, kind: 'exhibit',
+    title: {
+      es: 'Expo Osaka 2025 · WAVEX de Mirai Innovation en el Pabellón de Salud de Osaka',
+      en: 'Expo Osaka 2025 · Mirai Innovation’s WAVEX at the Osaka Healthcare Pavilion',
+    },
+    url: 'https://www2.osaka.cci.or.jp/expo2025_osaka_pavilion/exhibitors/week2_26.html',
+  },
+  {
+    date: '2025-02', outlet: 'Bplatz · 大阪産業創造館 · JA',
+    image: expoEeg, kind: 'project',
+    title: {
+      es: 'Christian Peñaloza explica cómo WAVEX usa el EEG para personalizar la realidad virtual antes de Expo Osaka 2025',
+      en: 'Ahead of Expo Osaka 2025, Christian Peñaloza explains how WAVEX uses EEG to personalize VR',
+    },
+    url: 'https://bplatz.sansokan.jp/archives/16228',
+  },
   { date: '2024-12', outlet: 'La Jornada', image: press_jornada, kind: 'press', title: 'Reconoce ANUIES a 20 estudiantes por capacitación tecnológica en Japón', url: 'https://www.jornada.com.mx/noticia/2024/12/06/sociedad/reconoce-anuies-a-20-estudiantes-por-capacitacion-tecnologica-en-japon-8752' },
+  {
+    date: '2024-11', outlet: 'ASCUN · Colombia · ES',
+    image: jcansat, kind: 'project',
+    title: {
+      es: 'J-CanSat de Mirai Innovation en el Politécnico Grancolombiano de Bogotá',
+      en: 'Mirai Innovation’s J-CanSat at Politécnico Grancolombiano in Bogotá',
+    },
+    url: 'https://ascun.org.co/noticias-ies/descubra-como-se-lanza-un-satelite-al-espacio-en-el-politecnico-grancolombiano/',
+  },
   { date: '2022-11', outlet: 'MEXJAPON · Embajada de México en Japón', image: press_mexjapon, kind: 'podcast', title: 'En la frontera entre la robótica y lo humano', url: 'https://creators.spotify.com/pod/profile/embamex-japn/episodes/EmbamexJP--MEXJAPON-79--e1c4blf' },
   { date: '2021-12', outlet: 'Quadratín Hidalgo', image: press_quadratin, kind: 'press', title: 'Desarrolla Hidalgo neurotecnología para la salud (Expo 2020 Dubái)', url: 'https://hidalgo.quadratin.com.mx/politica/desarrolla-hidalgo-neurotecnologia-para-la-salud/' },
 ];
